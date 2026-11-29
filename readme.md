@@ -25,7 +25,7 @@ Both Micro:bits are programmed in MakeCode (Python) and use the same radio group
 
 _Gentler visuals over busier ones_. I started with a meandering lines algorithm from Steve's Makerspace and a random circle generator. The lines were computationally heavy and made the system slow and jolt, and my first circle algorithm changed colour so erratically that it produced a strobe effect. I dropped the lines and wrote a second circle algorithm that was slower and calmer. The earlier versions are kept in Previous Algorithms for completeness.
 
-_Sensor data drives the circles_. One circle is added per frame at a random position. Temperature sets its maximum size, and its size follows a sine wave with its own random period, so each circle grows and shrinks. Colour is picked at random from four palettes built from different combinations of the sensor values. Blue is the inverse of the slider value, so sad and dim gives blues, while happy and bright shifts towards reds and yellows. The visuals can be seen in the image ![Visuals from the system](variousStages.png).
+_Sensor data drives the circles_. One circle is added per frame at a random position. Temperature sets its maximum size, and its size follows a sine wave with its own random period, so each circle grows and shrinks. Colour is picked at random from four palettes built from different combinations of the sensor values. Blue is the inverse of the slider value, so sad and dim gives blues, while happy and bright shifts towards reds and yellows. The visuals can be seen in the image. ![Visuals from the system](variousStages.png)
 
 _Memory management_. Circles are stored in an array, with their colours in a parallel array of the same length. Every ten frames the eight oldest circles are shifted out, so the display stays alive without growing forever.
 A grain layer for texture. A GLSL shader, adapted from Steve's Makerspace and GorillaSun's grain algorithm, adds film-like noise over the canvas. The noise seed changes each frame so the grain shimmers. The shader runs in a separate WebGL buffer, and I credit the borrowed code in the sketch.
@@ -36,7 +36,7 @@ _Audio and connection handling_. Browsers block audio until the user interacts, 
 
 _Slider for mood, Micro:bit over Arduino_. I used a slider because happy and sad is a spectrum and the user can sit somewhere in the middle. Most of the data comes from the Micro:bit's built-in sensors, so I chose it over the Arduino Uno and added an external humidity sensor to fill the gap.
 
-_Box design_. The housing was inspired by vintage Walkmans and radio players as seen in the image ![The box design](boxDesign.png). I generated it with a box-maker website and edited it in Inkscape to add cutouts for the light and humidity sensors.
+_Box design_. The housing was inspired by vintage Walkmans and radio players as seen in the image. ![The box design](boxDesign.png) I generated it with a box-maker website and edited it in Inkscape to add cutouts for the light and humidity sensors.
 
 ## Repository contents
 
